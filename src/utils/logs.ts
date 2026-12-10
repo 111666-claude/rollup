@@ -185,6 +185,7 @@ const ADDON_ERROR = 'ADDON_ERROR',
 	NO_TRANSFORM_MAP_OR_AST_WITHOUT_CODE = 'NO_TRANSFORM_MAP_OR_AST_WITHOUT_CODE',
 	ONLY_INLINE_SOURCEMAPS = 'ONLY_INLINE_SOURCEMAPS',
 	OPTIMIZE_CHUNK_STATUS = 'OPTIMIZE_CHUNK_STATUS',
+	OUTPUT_PATH_IS_DIRECTORY = 'OUTPUT_PATH_IS_DIRECTORY',
 	PARSE_ERROR = 'PARSE_ERROR',
 	PLUGIN_ERROR = 'PLUGIN_ERROR',
 	REDECLARATION_ERROR = 'REDECLARATION_ERROR',
@@ -460,6 +461,13 @@ export function logFileNameOutsideOutputDirectory(fileName: string): RollupLog {
 	return {
 		code: FILE_NAME_OUTSIDE_OUTPUT_DIRECTORY,
 		message: `The output file name "${fileName}" is not contained in the output directory. Make sure all file names are relative paths without ".." segments.`
+	};
+}
+
+export function logOutputPathIsDirectory(fileName: string): RollupLog {
+	return {
+		code: OUTPUT_PATH_IS_DIRECTORY,
+		message: `Cannot write the output file "${fileName}" because a directory exists at that path. Remove or rename the directory and build again.`
 	};
 }
 

@@ -854,6 +854,18 @@ The pattern to use for naming shared chunks created when code-splitting, or a fu
 
 Forward slashes `/` can be used to place files in sub-directories. When using a function, `PreRenderedChunk` is a reduced version of the `OutputChunk` type in [`generateBundle`](../plugin-development/index.md#generatebundle) without properties that depend on file names and no information about the rendered modules as rendering only happens after file names have been generated. You can however access a list of included `moduleIds`. See also [`output.assetFileNames`](#output-assetfilenames), [`output.entryFileNames`](#output-entryfilenames).
 
+### output.clean
+
+|          |                     |
+| -------: | :------------------ |
+|    Type: | `boolean`           |
+|     CLI: | `--clean`/`--no-clean` |
+| Default: | `false`             |
+
+When `true`, after the bundle has been written successfully, Rollup removes files and directories in the output directory (`output.dir`, or the directory containing `output.file`) that are not part of the current build. This keeps content-hashed output directories free of chunks from previous builds. Symbolic links are removed as links and are never followed.
+
+Output files are always written atomically: each file is staged in a private temporary directory inside the output root and renamed into place, replacing the previous entry (including a symbolic link at the target path) only after all files have been staged and validated. If writing fails, the previous version of the output is restored and no file is ever written outside the output root, even when a file name contains `..` segments or a parent directory is a symbolic link pointing outside the output root.
+
 ### output.compact
 
 |          |                            |

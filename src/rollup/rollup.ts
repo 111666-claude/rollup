@@ -18,7 +18,7 @@ import {
 import { normalizeInputOptions } from '../utils/options/normalizeInputOptions';
 import { normalizeOutputOptions } from '../utils/options/normalizeOutputOptions';
 import { getOnLog, normalizeLog, normalizePluginOption } from '../utils/options/options';
-import { dirname, resolve } from '../utils/path';
+import { writeOutputBundle } from '../utils/outputWriter';
 import type { PluginDriver } from '../utils/PluginDriver';
 import { getSortedValidatedPlugins } from '../utils/PluginDriver';
 import { ANONYMOUS_OUTPUT_PLUGIN_PREFIX, ANONYMOUS_PLUGIN_PREFIX } from '../utils/pluginNames';
@@ -212,9 +212,12 @@ async function handleGenerateWrite(
 			if (!outputOptions.dir && !outputOptions.file) {
 				return error(logMissingFileOrDirOption());
 			}
-			await Promise.all(
-				Object.values(generated).map(chunk =>
-					graph.fileOperationQueue.run(() => writeOutputFile(chunk, outputOptions, inputOptions))
+			await graph.fileOperationQueue.run(() =>
+				writeOutputBundle(
+					generated,
+					outputOptions,
+					inputOptions.fs,
+					inputOptions.maxParallelFileOps
 				)
 			);
 			await outputPluginDriver.hookParallel('writeBundle', [outputOptions, generated]);
@@ -304,19 +307,6 @@ function getSortingFileType(file: OutputAsset | OutputChunk): SortingFileType {
 		return SortingFileType.ENTRY_CHUNK;
 	}
 	return SortingFileType.SECONDARY_CHUNK;
-}
-
-async function writeOutputFile(
-	outputFile: OutputAsset | OutputChunk,
-	outputOptions: NormalizedOutputOptions,
-	{ fs: { mkdir, writeFile } }: NormalizedInputOptions
-): Promise<unknown> {
-	const fileName = resolve(outputOptions.dir || dirname(outputOptions.file!), outputFile.fileName);
-
-	// 'recursive: true' does not throw if the folder structure, or parts of it, already exist
-	await mkdir(dirname(fileName), { recursive: true });
-
-	return writeFile(fileName, outputFile.type === 'asset' ? outputFile.source : outputFile.code);
 }
 
 /**

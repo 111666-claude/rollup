@@ -52,6 +52,7 @@ export async function normalizeOutputOptions(
 		assetFileNames: config.assetFileNames ?? 'assets/[name]-[hash][extname]',
 		banner: getAddon(config, 'banner'),
 		chunkFileNames: config.chunkFileNames ?? '[name]-[hash].js',
+		clean: config.clean || false,
 		compact,
 		dir: getDir(config, file),
 		dynamicImportInCjs: config.dynamicImportInCjs ?? true,

@@ -241,6 +241,7 @@ async function mergeOutputOptions(
 		assetFileNames: getOption('assetFileNames'),
 		banner: getOption('banner'),
 		chunkFileNames: getOption('chunkFileNames'),
+		clean: getOption('clean'),
 		compact: getOption('compact'),
 		dir: getOption('dir'),
 		dynamicImportInCjs: getOption('dynamicImportInCjs'),

@@ -24,6 +24,7 @@ module.exports = defineTest({
 						},
 						assetFileNames: 'assets/[name]-[hash][extname]',
 						chunkFileNames: '[name]-[hash].js',
+						clean: false,
 						compact: false,
 						dynamicImportInCjs: true,
 						entryFileNames: '[name].js',

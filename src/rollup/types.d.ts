@@ -834,6 +834,7 @@ export interface OutputOptions {
 	assetFileNames?: string | ((chunkInfo: PreRenderedAsset) => string) | undefined;
 	banner?: string | AddonFunction | undefined;
 	chunkFileNames?: string | ((chunkInfo: PreRenderedChunk) => string) | undefined;
+	clean?: boolean | undefined;
 	compact?: boolean | undefined;
 	// only required for bundle.write
 	dir?: string | undefined;
@@ -893,6 +894,7 @@ export interface NormalizedOutputOptions {
 	assetFileNames: string | ((chunkInfo: PreRenderedAsset) => string);
 	banner: AddonFunction;
 	chunkFileNames: string | ((chunkInfo: PreRenderedChunk) => string);
+	clean: boolean;
 	compact: boolean;
 	dir: string | undefined;
 	dynamicImportInCjs: boolean;
